@@ -1,7 +1,142 @@
-```markdown
-# Real-Time Smart Energy Meter (v1.0)
+# ⚡ Real-Time Smart Energy Meter (v1.0)
 
-Hardware design files, 2-layer KiCad 10 PCB layout, 3D mechanical renders, and ERC/DRC verification reports for an ESP32-powered real-time AC energy monitoring and load control system.
+A hardware-based **Real-Time Smart Energy Meter and Load Control System** powered by ESP32. This project includes complete hardware design files, a 2-layer PCB layout designed using KiCad 10, 3D mechanical models, fabrication-ready Gerber files, and ERC/DRC verification reports.
+
+The system is designed to monitor AC voltage and current, measure energy consumption, display readings, and control electrical loads using relay modules.
+
+---
+
+## 📌 Table of Contents
+
+- [Project Overview](#-project-overview)
+- [Key Features](#-key-features)
+- [Hardware Specifications](#️-hardware-specifications)
+- [System Architecture](#-system-architecture)
+- [Subsystem and GPIO Mapping](#-subsystem-and-gpio-mapping)
+- [Repository Structure](#-repository-structure)
+- [PCB Design Details](#-pcb-design-details)
+- [3D Mechanical Models](#-3d-mechanical-models)
+- [Design Verification and Audit](#-design-verification-and-audit)
+- [Getting Started](#-getting-started)
+- [PCB Fabrication](#-pcb-fabrication)
+- [License](#-license)
+
+---
+
+## 🔍 Project Overview
+
+The Real-Time Smart Energy Meter is an ESP32-based hardware platform designed for monitoring AC electrical parameters and controlling connected loads.
+
+It integrates current and voltage sensing modules, a dual-channel relay module, and an I2C LCD display.
+
+**Main Components:**
+- ESP32-WROOM Development Board
+- ACS712 AC Current Sensor Modules (2)
+- ZMPT101B AC Voltage Sensor Module
+- 2-Channel 5V Relay Module
+- 16×2 I2C LCD Display
+- Status LEDs and Push Buttons
+
+---
+
+## ✨ Key Features
+
+- Real-time AC voltage and current monitoring.
+- Dual-channel current sensing.
+- AC voltage measurement using ZMPT101B.
+- Load switching through a 2-channel relay module.
+- LCD-based monitoring interface.
+- ESP32-based GPIO control and interfacing.
+- Dedicated ESP32 antenna keepout region.
+- Dual-layer PCB with GND copper pours and stitching vias.
+- 3D mechanical clearance verification.
+- Fabrication-ready Gerber and drill files.
+- Schematic ERC and PCB DRC verification.
+
+---
+
+## ⚙️ Hardware Specifications
+
+| Parameter | Specification |
+|---|---|
+| Microcontroller | ESP32-WROOM (38-Pin DevKit) |
+| PCB Dimensions | 155.5 mm × 107.5 mm |
+| PCB Layers | 2 Layers |
+| PCB Material | FR-4 |
+| Board Thickness | 1.6 mm |
+| Signal Track Width | 0.3 mm |
+| +5V Power Track Width | 0.8 mm |
+| Ground Planes | Top and Bottom GND Copper Pours |
+| Via Configuration | Ground Stitching Vias |
+| Corner Routing | 45° Chamfered Corners |
+| Design Software | KiCad 10.0+ |
+
+---
+
+## 🔌 System Architecture
+
+The system consists of the following functional blocks:
+
+1. **Voltage Sensing:** ZMPT101B measures AC voltage.
+2. **Current Sensing:** Two ACS712 modules measure current through separate sensing channels.
+3. **Processing Unit:** ESP32 receives sensor signals through its ADC-capable GPIO pins.
+4. **Load Control:** A 2-channel relay module controls connected electrical loads.
+5. **Display Unit:** The 16×2 I2C LCD displays monitoring information.
+6. **User Interface:** Push buttons and LEDs provide basic user interaction and status indication.
+
+---
+
+## 📍 Subsystem and GPIO Mapping
+
+| Subsystem | Reference | Interface / GPIO Mapping | Module Dimensions |
+|---|---|---|---|
+| Microcontroller | J1, J2 | ESP32-WROOM via dual 1×19 sockets | 38-pin DevKit |
+| Current Sensor 1 | SENSOR1 | GPIO35 | 13 × 31 mm |
+| Current Sensor 2 | SENSOR2 | GPIO32 | 13 × 31 mm |
+| Voltage Sensor | J5 | GPIO34 | 22 × 49 mm |
+| Relay Module | RELAY1 | GPIO27 (IN1), GPIO26 (IN2) | 38.5 × 50.5 mm |
+| LCD Display | J3 | GPIO21 (SDA), GPIO22 (SCL) | 80 × 36 mm |
+| Status LED 1 | D1 | GPIO2 via 1 kΩ resistor | PCB-mounted |
+| Status LED 2 | D2 | GPIO4 via 1 kΩ resistor | PCB-mounted |
+| Push Button 1 | SW1 | GPIO13 to GND | PCB-mounted |
+| Push Button 2 | SW2 | GPIO14 to GND | PCB-mounted |
+
+### Connector Pin Configuration
+
+**ACS712 Current Sensor (1×3):**
+
+| Pin | Signal |
+|---|---|
+| 1 | +5V |
+| 2 | OUT |
+| 3 | GND |
+
+**ZMPT101B Voltage Sensor (1×4):**
+
+| Pin | Signal |
+|---|---|
+| 1 | NC |
+| 2 | GND |
+| 3 | OUT |
+| 4 | +5V |
+
+**2-Channel Relay Module (1×4):**
+
+| Pin | Signal |
+|---|---|
+| 1 | GND |
+| 2 | IN2 |
+| 3 | IN1 |
+| 4 | +5V |
+
+**I2C LCD Display (1×4):**
+
+| Pin | Signal |
+|---|---|
+| 1 | GND |
+| 2 | +5V |
+| 3 | SDA |
+| 4 | SCL |
 
 ---
 
@@ -9,69 +144,165 @@ Hardware design files, 2-layer KiCad 10 PCB layout, 3D mechanical renders, and E
 
 ```text
 Real_time_Energy_meter/
-├── 3dmodels/                                  # 3D STEP models for mechanical clearance verification
-│   ├── ESP32_DevKitC_V4_38Pin.step            # 38-pin ESP32 WROOM DevKit model
-│   ├── ACS712_Module_13x31mm.step             # ACS712 AC current sensor module
-│   ├── ZMPT101B_Module_22x49mm.step           # ZMPT101B AC voltage sensor module
-│   ├── Relay_2Ch_38.5x50.5mm.step             # 2-channel 5V relay module
-│   └── LCD_1602_I2C_80x36mm.step              # 1602 character LCD with I2C backpack
-├── GERBER FILES.zip                           # Fabrication-ready Gerber & drill files
-├── Smart_Energy_Meter_Report.pdf              # Complete hardware design, 2D/3D layout & audit report
-├── smart_energy_meter.kicad_pro               # KiCad 10 project file
-├── smart_energy_meter.kicad_sch               # KiCad 10 schematic design
-├── smart_energy_meter.kicad_pcb               # KiCad 10 2-layer PCB layout
-├── smart_energy_meter.kicad_prl               # KiCad project local settings
-├── SmartEnergyMeter.kicad_sym                 # Custom schematic symbol library
-├── sym-lib-table                              # Symbol library lookup table
-├── LICENSE                                    # MIT License
-└── README.md                                  # Project documentation
-
+│
+├── 3dmodels/
+│   ├── ESP32_DevKitC_V4_38Pin.step
+│   ├── ACS712_Module_13x31mm.step
+│   ├── ZMPT101B_Module_22x49mm.step
+│   ├── Relay_2Ch_38.5x50.5mm.step
+│   └── LCD_1602_I2C_80x36mm.step
+│
+├── GERBER FILES.zip
+│
+├── Smart_Energy_Meter_Report.pdf
+│
+├── smart_energy_meter.kicad_pro
+├── smart_energy_meter.kicad_sch
+├── smart_energy_meter.kicad_pcb
+├── smart_energy_meter.kicad_prl
+│
+├── SmartEnergyMeter.kicad_sym
+├── sym-lib-table
+│
+├── LICENSE
+└── README.md
 ```
 
 ---
 
-## ⚙️ Hardware Architecture & Specifications
+## 🖥️ PCB Design Details
 
-* **Board Dimensions:** `155.5 mm × 107.5 mm`
-* **Copper Stackup:** 2-Layer (`1.6 mm` FR-4) with dual-layer GND pours and stitching vias
-* **Track Geometry:** `0.3 mm` signal width, `0.8 mm` `+5V` power bus, `45°` chamfered corners everywhere
-* **RF Keepout:** Dedicated `ESP32_ANTENNA_KEEPOUT` zone on both `F.Cu` and `B.Cu`
+The PCB is designed as a **2-layer board using KiCad 10**.
 
-### Subsystem & Pinout Mapping
+### PCB Design Highlights
 
-| Subsystem | Reference(s) | Interface & GPIO Mapping | Module Footprint & Mounting |
-| --- | --- | --- | --- |
-| **Microcontroller** | `J1`, `J2` | ESP32-WROOM (38-Pin) via dual `1×19` sockets (`25.4 mm` pitch); `+5V` on `J1.1`, `GND` on `J2.19` | `ESP32_ANTENNA_KEEPOUT` on `F.Cu` & `B.Cu` |
-| **AC Current Sensors (×2)** | `SENSOR1`, `SENSOR2` | `1×3` headers (`+5V`, `OUT`, `GND`) routed to `GPIO35` & `GPIO32` | `13.0 × 31.0 mm` with M2 holes (`H9–H12`) |
-| **AC Voltage Sensor** | `J5` | ZMPT101B `1×4` header (`NC`, `GND`, `OUT`, `+5V`) routed to `GPIO34` | `22.0 × 49.0 mm` with mounting holes (`H5–H8`) |
-| **Load Control Relay** | `RELAY1` | 2-Channel 5V Relay `1×4` header (`GND`, `IN2`, `IN1`, `+5V`) controlled via `GPIO27` & `GPIO26` | `38.5 × 50.5 mm` with M3 holes (`H1–H4`) |
-| **Character Display** | `J3` | 1602 I2C LCD `1×4` socket (`GND`, `+5V`, `SDA`, `SCL`) on `GPIO21` / `GPIO22` | `80.0 × 36.0 mm` LCD + `41.0 × 19.0 mm` backpack (`H13–H16`) |
-| **UI & Mechanical** | `D1`, `D2`, `SW1`, `SW2` | Status LEDs (`GPIO2`, `GPIO4` via `1 kΩ` resistors); Push buttons (`GPIO13`, `GPIO14` to `GND`) | 4 corner M3.5 mounting pads (`H17–H20`) |
+- Board size: 155.5 mm × 107.5 mm.
+- Top and bottom copper layers with GND pours.
+- Ground stitching vias for improved grounding.
+- 0.3 mm signal tracks.
+- 0.8 mm +5V power tracks.
+- 45° chamfered track corners.
+- Dedicated ESP32 antenna keepout region on both copper layers.
+- Dedicated mounting holes for external modules.
+- Component placement designed around mechanical clearance.
 
 ---
 
-## ✅ Design Verification & Audit Summary
+## 🧩 3D Mechanical Models
 
-| Verification Check | Tool / Command | Result |
-| --- | --- | --- |
-| **Schematic ERC** | `kicad-cli sch erc --severity-all` | **PASS** — `0` errors, `0` warnings |
-| **PCB DRC & Parity** | `kicad-cli pcb drc --schematic-parity --severity-all` | **PASS** — `0` violations, `0` unconnected pads, `0` footprint errors |
-| **Track Bend Audit** | `check_no_90.py` | **PASS** — `87` segments, `38` vias, `0` ninety-degree joints |
+The repository includes STEP models for mechanical integration and clearance verification.
+
+| Component | STEP Model |
+|---|---|
+| ESP32 DevKitC V4 | `ESP32_DevKitC_V4_38Pin.step` |
+| ACS712 Module | `ACS712_Module_13x31mm.step` |
+| ZMPT101B Module | `ZMPT101B_Module_22x49mm.step` |
+| 2-Channel Relay | `Relay_2Ch_38.5x50.5mm.step` |
+| 1602 I2C LCD | `LCD_1602_I2C_80x36mm.step` |
+
+---
+
+## ✅ Design Verification and Audit
+
+The hardware design was checked using KiCad command-line verification tools and a custom track-bend audit script.
+
+| Verification | Tool / Command | Result |
+|---|---|---|
+| Schematic ERC | `kicad-cli sch erc --severity-all` | PASS |
+| PCB DRC & Schematic Parity | `kicad-cli pcb drc --schematic-parity --severity-all` | PASS |
+| Track Bend Audit | `check_no_90.py` | PASS |
+
+### Verification Results
+
+| Parameter | Verified Result |
+|---|---:|
+| ERC Errors | 0 |
+| ERC Warnings | 0 |
+| DRC Violations | 0 |
+| Unconnected Pads | 0 |
+| Footprint Errors | 0 |
+| Track Segments Audited | 87 |
+| Vias Audited | 38 |
+| 90° Track Joints | 0 |
+
+**Overall Result:** All reported schematic and PCB verification checks passed.
 
 ---
 
 ## 🚀 Getting Started
 
-1. **View Documentation:** Open `Smart_Energy_Meter_Report.pdf` for full schematics, 2D copper layer renders (`F.Cu` / `B.Cu`), and 3D mechanical views.
-2. **Edit Hardware Design:** Open `smart_energy_meter.kicad_pro` in **KiCad 10.0+** (ensure the `3dmodels/` folder remains in the root directory for 3D viewer integration).
-3. **PCB Fabrication:** Upload `GERBER FILES.zip` directly to your preferred PCB manufacturer (e.g., JLCPCB, PCBWay).
+### 1. Install KiCad
+
+Download and install **KiCad 10.0 or later**.
+
+[Download KiCad](https://www.kicad.org/download/)
+
+### 2. Clone the Repository
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+```
+
+### 3. Open the Project
+
+1. Navigate to the cloned repository.
+2. Open `smart_energy_meter.kicad_pro` in KiCad.
+3. Ensure the `3dmodels/` directory remains in the repository root.
+4. Open the schematic editor to inspect the circuit.
+5. Open the PCB editor to inspect the 2-layer board layout.
+
+### 4. View the Design Report
+
+Open `Smart_Energy_Meter_Report.pdf` to explore:
+
+- Complete schematic design.
+- PCB front copper layer (F.Cu).
+- PCB back copper layer (B.Cu).
+- 2D PCB layout.
+- 3D mechanical renders.
+- Design verification and audit results.
+
+---
+
+## 🏭 PCB Fabrication
+
+The repository includes fabrication-ready Gerber and drill files.
+
+**Fabrication Steps:**
+
+1. Download `GERBER FILES.zip`.
+2. Extract the Gerber and drill files.
+3. Upload the files to a PCB manufacturing service.
+4. Configure the board as a 2-layer, 1.6 mm FR-4 PCB.
+5. Review the manufacturer's fabrication preview before ordering.
+
+Suggested PCB manufacturers:
+
+- [JLCPCB](https://jlcpcb.com/)
+- [PCBWay](https://www.pcbway.com/)
+
+---
+
+## ⚠️ Safety Notice
+
+This project interfaces with AC electrical systems. Mains voltage can cause serious injury or death.
+
+- Do not touch exposed AC terminals while powered.
+- Use properly rated insulation, connectors, fuses, and enclosures.
+- Maintain adequate isolation and clearance between mains and low-voltage circuitry.
+- Verify relay ratings and sensor isolation before connecting actual loads.
+- Have the design reviewed by a qualified electrical professional before mains operation.
+
+**Important:** ERC/DRC passing confirms design-rule checks, not electrical safety certification or functional validation.
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — see the LICENSE file for details.
+This project is licensed under the **MIT License**.
 
-```[cite: 1, 3, 4, 5, 6, 7]
+See the [LICENSE](LICENSE) file for details.
 
-```
+---
+
+**Developed as a hardware design project using ESP32 and KiCad 10.**
