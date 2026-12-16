@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "SmartEnergyMeter")(type "KiCad")(uri "${KIPRJMOD}/SmartEnergyMeter.kicad_sym")(options "")(descr "Smart Energy Meter module headers"))
+)
