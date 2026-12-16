@@ -10,6 +10,7 @@ The system is designed to monitor AC voltage and current, measure energy consump
 
 - [Project Overview](#-project-overview)
 - [Key Features](#-key-features)
+- [Project Gallery](#-project-gallery)
 - [Hardware Specifications](#️-hardware-specifications)
 - [System Architecture](#-system-architecture)
 - [Subsystem and GPIO Mapping](#-subsystem-and-gpio-mapping)
@@ -19,17 +20,19 @@ The system is designed to monitor AC voltage and current, measure energy consump
 - [Design Verification and Audit](#-design-verification-and-audit)
 - [Getting Started](#-getting-started)
 - [PCB Fabrication](#-pcb-fabrication)
+- [Safety Notice](#️-safety-notice)
 - [License](#-license)
 
 ---
 
 ## 🔍 Project Overview
 
-The Real-Time Smart Energy Meter is an ESP32-based hardware platform designed for monitoring AC electrical parameters and controlling connected loads.
+The Real-Time Smart Energy Meter is an ESP32-based hardware platform designed for monitoring AC electrical parameters and controlling connected electrical loads.
 
 It integrates current and voltage sensing modules, a dual-channel relay module, and an I2C LCD display.
 
-**Main Components:**
+### Main Components
+
 - ESP32-WROOM Development Board
 - ACS712 AC Current Sensor Modules (2)
 - ZMPT101B AC Voltage Sensor Module
@@ -52,6 +55,22 @@ It integrates current and voltage sensing modules, a dual-channel relay module, 
 - 3D mechanical clearance verification.
 - Fabrication-ready Gerber and drill files.
 - Schematic ERC and PCB DRC verification.
+
+---
+
+## 📸 Project Gallery
+
+### 1. 3D PCB Visualization
+
+The 3D model illustrates the physical component placement, PCB arrangement, and overall mechanical design.
+
+![3D PCB Design](3D.png)
+
+### 2. PCB Layout
+
+The PCB layout illustrates the 2-layer board design, component footprints, routing, and copper connections.
+
+![PCB Layout](PCB.png)
 
 ---
 
@@ -103,7 +122,7 @@ The system consists of the following functional blocks:
 
 ### Connector Pin Configuration
 
-**ACS712 Current Sensor (1×3):**
+**ACS712 Current Sensor (1×3)**
 
 | Pin | Signal |
 |---|---|
@@ -111,7 +130,7 @@ The system consists of the following functional blocks:
 | 2 | OUT |
 | 3 | GND |
 
-**ZMPT101B Voltage Sensor (1×4):**
+**ZMPT101B Voltage Sensor (1×4)**
 
 | Pin | Signal |
 |---|---|
@@ -120,7 +139,7 @@ The system consists of the following functional blocks:
 | 3 | OUT |
 | 4 | +5V |
 
-**2-Channel Relay Module (1×4):**
+**2-Channel Relay Module (1×4)**
 
 | Pin | Signal |
 |---|---|
@@ -129,7 +148,7 @@ The system consists of the following functional blocks:
 | 3 | IN1 |
 | 4 | +5V |
 
-**I2C LCD Display (1×4):**
+**I2C LCD Display (1×4)**
 
 | Pin | Signal |
 |---|---|
@@ -152,8 +171,10 @@ Real_time_Energy_meter/
 │   ├── Relay_2Ch_38.5x50.5mm.step
 │   └── LCD_1602_I2C_80x36mm.step
 │
-├── GERBER FILES.zip
+├── 3D.png
+├── PCB.png
 │
+├── GERBER FILES.zip
 ├── Smart_Energy_Meter_Report.pdf
 │
 ├── smart_energy_meter.kicad_pro
@@ -233,7 +254,7 @@ The hardware design was checked using KiCad command-line verification tools and 
 
 ### 1. Install KiCad
 
-Download and install **KiCad 10.0 or later**.
+Download and install KiCad 10.0 or later.
 
 [Download KiCad](https://www.kicad.org/download/)
 
@@ -268,7 +289,7 @@ Open `Smart_Energy_Meter_Report.pdf` to explore:
 
 The repository includes fabrication-ready Gerber and drill files.
 
-**Fabrication Steps:**
+### Fabrication Steps
 
 1. Download `GERBER FILES.zip`.
 2. Extract the Gerber and drill files.
@@ -305,4 +326,4 @@ See the [LICENSE](LICENSE) file for details.
 
 ---
 
-**Developed as a hardware design project using ESP32 and KiCad 10.**
+**Designed using KiCad 10 | ESP32-Based Hardware Design Project**
